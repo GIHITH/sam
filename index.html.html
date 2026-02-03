@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+    
+    .mono {
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+    
+    .sidebar-item {
+      transition: all 0.2s ease;
+    }
+    
+    .sidebar-item:hover {
+      transform: translateX(4px);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 4px;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.1);
+      border-radius: 4px;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-slide {
+      animation: slideIn 0.3s ease forwards;
+    }
+    
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .pulse-indicator {
+      animation: pulse-soft 2s ease-in-out infinite;
+    }
+    
+    .card-shadow {
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    
+    .card-shadow:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-hidden">
+  <div id="app" class="h-full w-full flex"><!-- Left Sidebar -->
+   <aside id="sidebar" class="w-64 h-full flex flex-col border-r shrink-0"><!-- Logo Section -->
+    <div class="p-6 border-b">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-lg">
+       <svg class="w-6 h-6" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+       </svg>
+      </div>
+      <div><span id="company-name" class="text-lg font-semibold block">Aroha HR </span> <span class="text-xs opacity-50">Company</span>
+      </div>
+     </div>
+    </div><!-- Navigation -->
+    <nav class="flex-1 p-4 overflow-y-auto scrollbar-thin">
+     <ul class="space-y-1">
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm" data-active="true">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1" /> <rect x="14" y="3" width="7" height="7" rx="1" /> <rect x="3" y="14" width="7" height="7" rx="1" /> <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg> Dashboard </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M23 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg> HR Space </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4" /> <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg> Task Manager </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" /> <line x1="8" y1="21" x2="16" y2="21" /> <line x1="12" y1="17" x2="12" y2="21" />
+        </svg> Employee Desk </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+        </svg> Client </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg> Interview Q's </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" /> <line x1="16" y1="2" x2="16" y2="6" /> <line x1="8" y1="2" x2="8" y2="6" /> <line x1="3" y1="10" x2="21" y2="10" />
+        </svg> Leave Management </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <polyline points="12,6 12,12 16,14" />
+        </svg> Attendance </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10" /> <line x1="12" y1="20" x2="12" y2="4" /> <line x1="6" y1="20" x2="6" y2="14" />
+        </svg> Reports </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /> <polyline points="14,2 14,8 20,8" /> <line x1="16" y1="13" x2="8" y2="13" /> <line x1="16" y1="17" x2="8" y2="17" /> <polyline points="10,9 9,9 8,9" />
+        </svg> Policies </a></li>
+      <li><a href="#" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-sm opacity-60 hover:opacity-100">
+        <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg> Feedback </a></li>
+     </ul>
+    </nav><!-- Collapse Button -->
+    <div class="p-4 border-t"><button id="collapse-btn" class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium opacity-60 hover:opacity-100 transition-all">
+      <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11,17 6,12 11,7" /> <polyline points="18,17 13,12 18,7" />
+      </svg><span>Collapse</span> </button>
+    </div>
+   </aside><!-- Main Content Area -->
+   <div class="flex-1 flex flex-col h-full overflow-hidden w-full"><!-- Top Navigation Bar -->
+    <header class="border-b shrink-0">
+     <div class="flex items-center justify-between px-6 py-4"><!-- Welcome Message / Page Title -->
+      <div>
+       <h1 id="welcome-message" class="text-xl font-semibold">Welcome back, John!</h1>
+       <p id="page-subtitle" class="text-sm opacity-60 mt-1">Here's what's happening today</p>
+      </div><!-- User Profile Section -->
+      <div class="relative"><button id="profile-btn" class="flex items-center gap-3 px-4 py-2 rounded-lg transition-all hover:opacity-80">
+        <div class="text-right">
+         <p id="user-name" class="text-sm font-semibold">John Doe</p>
+         <p id="user-email" class="text-xs opacity-60">john@Arohahrp.com</p>
+        </div>
+        <div class="w-10 h-10 rounded-full flex items-center justify-center font-semibold">
+         JD
+        </div>
+        <svg class="w-4 h-4 opacity-50" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9" />
+        </svg></button> <!-- Dropdown Menu -->
+       <div id="profile-dropdown" class="hidden absolute right-0 top-full mt-2 w-56 rounded-xl border shadow-lg z-50 animate-slide">
+        <div class="p-2"><a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80 transition-all text-sm font-medium">
+          <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />
+          </svg> My Profile </a> <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80 transition-all text-sm font-medium">
+          <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" /> <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg> Settings </a> <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80 transition-all text-sm font-medium">
+          <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg> Help Center </a>
+         <div class="border-t my-2"></div><a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80 transition-all text-sm font-medium">
+          <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16,17 21,12 16,7" /> <line x1="21" y1="12" x2="9" y2="12" />
+          </svg> Sign Out </a>
+        </div>
+       </div>
+      </div>
+     </div><!-- Alert Banner -->
+     <div id="alert-banner" class="mx-6 mb-4 px-4 py-3 rounded-xl flex items-center justify-between">
+      <div class="flex items-center gap-3 flex-1 min-w-0">
+       <div class="w-8 h-8 rounded-full flex items-center justify-center pulse-indicator shrink-0">
+        <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <line x1="12" y1="8" x2="12" y2="12" /> <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+       </div>
+       <p id="alert-message" class="text-sm font-medium flex-1 min-w-0">New company policy requires your acknowledgment. Please review and accept by end of week.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0"><button id="policy-prev" class="p-2 rounded-lg transition-all hover:opacity-80" title="Previous policy">
+        <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6" />
+        </svg></button> <span id="policy-indicator" class="text-xs font-medium px-2">1/3</span> <button id="policy-next" class="p-2 rounded-lg transition-all hover:opacity-80" title="Next policy">
+        <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6" />
+        </svg></button>
+       <div class="w-px h-6 opacity-20 mx-1"></div><button id="review-policy-btn" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all hover:opacity-90"> Review </button> <button id="close-banner" class="p-2 rounded-lg transition-all hover:opacity-80" title="Close">
+        <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18" /> <line x1="6" y1="6" x2="18" y2="18" />
+        </svg></button>
+      </div>
+     </div>
+    </header><!-- Scrollable Content Area -->
+    <main class="flex-1 overflow-y-auto p-6 scrollbar-thin w-full"><!-- HR Space Job Listing View (Hidden by default) -->
+     <div id="hr-space-view" class="hidden max-w-full h-full">
+      <div class="flex gap-6 h-full"><!-- Left Side - Job List -->
+       <div class="w-2/5 flex flex-col rounded-2xl border overflow-hidden card-shadow"><!-- Filters and Search -->
+        <div class="p-4 border-b shrink-0"><!-- Search -->
+         <div class="relative mb-4"><input type="text" id="job-search" placeholder="Search jobs..." class="w-full px-4 py-2 pr-10 rounded-lg border text-sm">
+          <svg class="w-4 h-4 absolute right-3 top-1/2 transform -translate-y-1/2 opacity-40" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" /> <path d="M21 21l-4.35-4.35" />
+          </svg>
+         </div><!-- Filter Pills -->
+         <div class="flex flex-wrap gap-2"><button class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium transition-all" data-filter="all"> All Jobs </button> <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium transition-all" data-filter="recent"> Recently Posted </button> <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium transition-all" data-filter="week"> Last Week </button> <button class="filter-pill px-3 py-1.5 rounded-full text-xs font-medium transition-all" data-filter="month"> This Month </button>
+         </div><!-- Location Filter -->
+         <div class="mt-3"><select id="location-filter" class="w-full px-3 py-2 rounded-lg border text-sm"> <option value="all">All Locations</option> <option value="remote">Remote</option> <option value="san-francisco">San Francisco, CA</option> <option value="new-york">New York, NY</option> <option value="austin">Austin, TX</option> <option value="seattle">Seattle, WA</option> </select>
+         </div>
+        </div><!-- Job List -->
+        <div class="flex-1 overflow-y-auto scrollbar-thin" id="job-list"><!-- Job items will be dynamically rendered -->
+        </div>
+       </div><!-- Right Side - Job Description -->
+       <div class="flex-1 rounded-2xl border overflow-hidden card-shadow">
+        <div id="job-detail-empty" class="h-full flex items-center justify-center">
+         <div class="text-center opacity-40">
+          <svg class="w-16 h-16 mx-auto mb-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" /> <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+          </svg>
+          <p class="text-lg font-medium">Select a job to view details</p>
+         </div>
+        </div>
+        <div id="job-detail-content" class="hidden h-full flex flex-col">
+         <div class="p-6 border-b shrink-0">
+          <div class="flex items-start justify-between mb-4">
+           <div class="flex-1">
+            <h2 id="job-title" class="text-2xl font-bold mb-2"></h2>
+            <p id="job-company" class="text-lg opacity-70 mb-3"></p>
+            <div class="flex flex-wrap gap-3 text-sm">
+             <div class="flex items-center gap-2 opacity-70">
+              <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /> <circle cx="12" cy="10" r="3" />
+              </svg><span id="job-location"></span>
+             </div>
+             <div class="flex items-center gap-2 opacity-70">
+              <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" /> <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg><span id="job-type"></span>
+             </div>
+             <div class="flex items-center gap-2 opacity-70">
+              <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <polyline points="12,6 12,12 16,14" />
+              </svg><span id="job-posted"></span>
+             </div>
+            </div>
+           </div><button id="apply-btn" class="px-6 py-3 rounded-lg font-semibold transition-all hover:opacity-90 shrink-0"> Apply Now </button>
+          </div>
+         </div>
+         <div class="flex-1 overflow-y-auto p-6 scrollbar-thin">
+          <div class="space-y-6">
+           <div>
+            <h3 class="text-lg font-bold mb-3">About the Role</h3>
+            <p id="job-description" class="opacity-70 leading-relaxed"></p>
+           </div>
+           <div>
+            <h3 class="text-lg font-bold mb-3">Requirements</h3>
+            <ul id="job-requirements" class="space-y-2"></ul>
+           </div>
+           <div>
+            <h3 class="text-lg font-bold mb-3">Responsibilities</h3>
+            <ul id="job-responsibilities" class="space-y-2"></ul>
+           </div>
+           <div>
+            <h3 class="text-lg font-bold mb-3">Skills</h3>
+            <div id="job-skills" class="flex flex-wrap gap-2"></div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Dashboard View (Default) -->
+     <div id="dashboard-view" class="max-w-full"><!-- KPI Summary Cards - Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-6"><!-- Large Card - Task Status with Creative Bar (spans 2 columns) -->
+       <div class="stat-card card-hover rounded-2xl p-6 border card-shadow md:col-span-2 lg:col-span-3 lg:row-span-2">
+        <div class="flex items-center justify-between mb-6">
+         <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center">
+           <svg class="w-6 h-6" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4" /> <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+           </svg>
+          </div>
+          <div>
+           <p class="text-4xl font-bold">248</p>
+           <p class="text-sm opacity-60">Total Tasks</p>
+          </div>
+         </div><span class="text-xs font-medium px-2 py-1 rounded-full">+12%</span>
+        </div><!-- Creative Status Bar -->
+        <div class="space-y-4 mb-4">
+         <div class="flex items-center justify-between text-sm mb-2"><span class="font-medium opacity-70">Task Breakdown</span> <span class="text-xs opacity-50">This Week</span>
+         </div><!-- Completed -->
+         <div class="space-y-2">
+          <div class="flex items-center justify-between">
+           <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full task-completed-dot"></div><span class="text-sm font-medium">Completed</span>
+           </div><span class="text-sm font-bold">174 tasks</span>
+          </div>
+          <div class="h-2 rounded-full overflow-hidden task-bar-bg">
+           <div class="h-full rounded-full task-completed-bar transition-all duration-500" style="width: 70%"></div>
+          </div>
+          <div class="flex justify-end"><span class="text-xs opacity-60">70%</span>
+          </div>
+         </div><!-- In Progress -->
+         <div class="space-y-2">
+          <div class="flex items-center justify-between">
+           <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full task-progress-dot"></div><span class="text-sm font-medium">In Progress</span>
+           </div><span class="text-sm font-bold">50 tasks</span>
+          </div>
+          <div class="h-2 rounded-full overflow-hidden task-bar-bg">
+           <div class="h-full rounded-full task-progress-bar transition-all duration-500" style="width: 20%"></div>
+          </div>
+          <div class="flex justify-end"><span class="text-xs opacity-60">20%</span>
+          </div>
+         </div><!-- Pending -->
+         <div class="space-y-2">
+          <div class="flex items-center justify-between">
+           <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full task-pending-dot"></div><span class="text-sm font-medium">Pending</span>
+           </div><span class="text-sm font-bold">24 tasks</span>
+          </div>
+          <div class="h-2 rounded-full overflow-hidden task-bar-bg">
+           <div class="h-full rounded-full task-pending-bar transition-all duration-500" style="width: 10%"></div>
+          </div>
+          <div class="flex justify-end"><span class="text-xs opacity-60">10%</span>
+          </div>
+         </div>
+        </div>
+       </div><!-- Completion Rate with Task List -->
+       <div class="stat-card card-hover rounded-2xl p-6 border card-shadow md:col-span-2 lg:col-span-3">
+        <div class="flex items-center justify-between mb-4">
+         <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center">
+           <svg class="w-6 h-6" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" />
+           </svg>
+          </div>
+          <div>
+           <p class="text-3xl font-bold">87%</p>
+           <p class="text-sm opacity-60">Completion Rate</p>
+          </div>
+         </div><span class="text-xs font-medium px-2 py-1 rounded-full">+8%</span>
+        </div><!-- Task Navigation -->
+        <div class="flex items-center justify-between mb-3 pb-2 border-b">
+         <div class="flex gap-2"><button id="task-tab-completed" class="task-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-tab="completed"> Recently Completed </button> <button id="task-tab-ongoing" class="task-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-tab="ongoing"> Ongoing Tasks </button>
+         </div>
+         <div class="flex items-center gap-2"><button id="task-prev" class="p-1.5 rounded-lg transition-all hover:opacity-80">
+           <svg class="w-3.5 h-3.5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6" />
+           </svg></button> <span id="task-indicator" class="text-xs font-medium px-2">1/3</span> <button id="task-next" class="p-1.5 rounded-lg transition-all hover:opacity-80">
+           <svg class="w-3.5 h-3.5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6" />
+           </svg></button>
+         </div>
+        </div><!-- Task List -->
+        <div id="task-list-container" class="space-y-2"><!-- Tasks will be rendered here -->
+        </div>
+       </div><!-- Avg Working Hours -->
+       <div class="stat-card card-hover rounded-2xl p-6 border card-shadow md:col-span-2 lg:col-span-1">
+        <div class="flex items-center justify-between mb-4">
+         <div class="w-10 h-10 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <polyline points="12,6 12,12 16,14" />
+          </svg>
+         </div><span class="text-xs font-medium px-2 py-1 rounded-full">-2%</span>
+        </div>
+        <p class="text-2xl font-bold mb-1">7.8h</p>
+        <p class="text-xs opacity-60">Avg. Hours</p>
+       </div><!-- Active Employees -->
+       <div class="stat-card card-hover rounded-2xl p-6 border card-shadow md:col-span-2 lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+         <div class="w-10 h-10 rounded-xl flex items-center justify-center">
+          <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M23 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+         </div><span class="text-xs font-medium px-2 py-1 rounded-full">+5</span>
+        </div>
+        <p class="text-2xl font-bold mb-1">156</p>
+        <p class="text-xs opacity-60">Active Employees</p>
+       </div>
+      </div><!-- Main Content Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6"><!-- Notice Board (2 columns) -->
+       <div class="lg:col-span-2 rounded-2xl border overflow-hidden card-shadow">
+        <div class="p-6 border-b flex items-center justify-between">
+         <h2 class="text-lg font-bold">Notice Board</h2>
+         <div class="flex items-center gap-2"><button class="p-2 rounded-lg hover:opacity-80 transition-all">
+           <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6" />
+           </svg></button> <span class="text-sm font-medium px-3 py-1 rounded-lg">January 2025</span> <button class="p-2 rounded-lg hover:opacity-80 transition-all">
+           <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6" />
+           </svg></button>
+         </div>
+        </div>
+        <div class="p-6 max-h-80 overflow-y-auto scrollbar-thin space-y-4">
+         <div class="p-4 rounded-xl border-l-4">
+          <div class="flex items-start justify-between mb-2">
+           <h3 class="font-semibold">Q1 Performance Review Schedule</h3><span class="text-xs opacity-60">Jan 15, 2025</span>
+          </div>
+          <p class="text-sm opacity-70 mb-2">All team leads are requested to submit their quarterly performance assessments by January 31st.</p>
+          <p class="text-xs opacity-50">Posted by HR Department</p>
+         </div>
+         <div class="p-4 rounded-xl border-l-4">
+          <div class="flex items-start justify-between mb-2">
+           <h3 class="font-semibold">New Project Kickoff Meeting</h3><span class="text-xs opacity-60">Jan 12, 2025</span>
+          </div>
+          <p class="text-sm opacity-70 mb-2">Join us for the kickoff of Project Aurora. All stakeholders are expected to attend.</p>
+          <p class="text-xs opacity-50">Posted by Sarah Johnson, PM</p>
+         </div>
+         <div class="p-4 rounded-xl border-l-4">
+          <div class="flex items-start justify-between mb-2">
+           <h3 class="font-semibold">Office Maintenance Notice</h3><span class="text-xs opacity-60">Jan 10, 2025</span>
+          </div>
+          <p class="text-sm opacity-70 mb-2">Building maintenance scheduled for January 20th. Please plan remote work accordingly.</p>
+          <p class="text-xs opacity-50">Posted by Facilities Team</p>
+         </div><!-- System Alert -->
+         <div class="p-4 rounded-xl border">
+          <div class="flex items-center gap-3 mb-2">
+           <svg class="w-5 h-5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /> <line x1="12" y1="9" x2="12" y2="13" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+           </svg>
+           <h3 class="font-semibold">System Alert</h3>
+          </div>
+          <p class="text-sm opacity-70">3 employees have no tasks assigned for this week. Please review task allocation.</p>
+         </div>
+        </div>
+       </div><!-- Calendar Module (1 column) -->
+       <div class="rounded-2xl border overflow-hidden card-shadow">
+        <div class="p-6 border-b flex items-center justify-between">
+         <h2 class="text-lg font-bold">Calendar</h2>
+         <div class="flex items-center gap-2"><button id="cal-prev" class="p-2 rounded-lg hover:opacity-80 transition-all">
+           <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6" />
+           </svg></button> <span id="cal-month" class="text-sm font-medium">January 2025</span> <button id="cal-next" class="p-2 rounded-lg hover:opacity-80 transition-all">
+           <svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6" />
+           </svg></button>
+         </div>
+        </div>
+        <div class="p-4"><!-- Calendar Grid -->
+         <div class="mb-3">
+          <div class="grid grid-cols-7 gap-1 text-center text-xs font-medium opacity-60 mb-2">
+           <div>
+            Su
+           </div>
+           <div>
+            Mo
+           </div>
+           <div>
+            Tu
+           </div>
+           <div>
+            We
+           </div>
+           <div>
+            Th
+           </div>
+           <div>
+            Fr
+           </div>
+           <div>
+            Sa
+           </div>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-sm"><!-- Week 1 -->
+           <div class="p-2 opacity-30">
+            29
+           </div>
+           <div class="p-2 opacity-30">
+            30
+           </div>
+           <div class="p-2 opacity-30">
+            31
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            1
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            2
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            3
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            4
+           </div><!-- Week 2 -->
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            5
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            6
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            7
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            8
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            9
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            10
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            11
+           </div><!-- Week 3 -->
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            12
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            13
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            14
+           </div>
+           <div id="today" class="p-2 rounded-lg font-bold">
+            15
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            16
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            17
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            18
+           </div><!-- Week 4 -->
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            19
+           </div>
+           <div class="p-2 rounded-lg bg-red-100 text-red-700 font-medium cursor-pointer" title="Office Maintenance">
+            20
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            21
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            22
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            23
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            24
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            25
+           </div><!-- Week 5 -->
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            26
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            27
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            28
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            29
+           </div>
+           <div class="p-2 rounded-lg hover:bg-opacity-10 hover:bg-blue-500 cursor-pointer">
+            30
+           </div>
+           <div class="p-2 rounded-lg bg-green-100 text-green-700 font-medium cursor-pointer" title="Q1 Review Deadline">
+            31
+           </div>
+           <div class="p-2 opacity-30">
+            1
+           </div>
+          </div>
+         </div><!-- Legend -->
+         <div class="space-y-2 text-xs pt-3 border-t">
+          <div class="flex items-center gap-2">
+           <div class="w-3 h-3 rounded-full bg-blue-500"></div><span class="opacity-70">Working</span>
+          </div>
+          <div class="flex items-center gap-2">
+           <div class="w-3 h-3 rounded-full bg-green-500"></div><span class="opacity-70">Leave</span>
+          </div>
+          <div class="flex items-center gap-2">
+           <div class="w-3 h-3 rounded-full bg-red-500"></div><span class="opacity-70">Holiday</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6"><!-- Task Status Chart -->
+       <div class="rounded-2xl border overflow-hidden card-shadow">
+        <div class="p-6 border-b">
+         <h2 class="text-lg font-bold">Task Status</h2>
+        </div>
+        <div class="p-6">
+         <div class="relative w-48 h-48 mx-auto mb-6">
+          <svg viewbox="0 0 100 100" class="transform -rotate-90"><circle cx="50" cy="50" r="40" fill="none" stroke-width="12" class="chart-ring-bg opacity-10" /> <circle cx="50" cy="50" r="40" fill="none" stroke-width="12" class="chart-completed" stroke-dasharray="175.93 251.33" stroke-linecap="round" /> <circle cx="50" cy="50" r="40" fill="none" stroke-width="12" class="chart-progress" stroke-dasharray="50.27 251.33" stroke-dashoffset="-175.93" stroke-linecap="round" /> <circle cx="50" cy="50" r="40" fill="none" stroke-width="12" class="chart-pending" stroke-dasharray="25.13 251.33" stroke-dashoffset="-226.2" stroke-linecap="round" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+           <p class="text-3xl font-bold">248</p>
+           <p class="text-xs opacity-60">Total</p>
+          </div>
+         </div>
+         <div class="space-y-3">
+          <div class="flex items-center justify-between">
+           <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full chart-completed-indicator"></div><span class="text-sm">Completed</span>
+           </div><span class="text-sm font-semibold">70%</span>
+          </div>
+          <div class="flex items-center justify-between">
+           <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full chart-progress-indicator"></div><span class="text-sm">In Progress</span>
+           </div><span class="text-sm font-semibold">20%</span>
+          </div>
+          <div class="flex items-center justify-between">
+           <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full chart-pending-indicator"></div><span class="text-sm">Pending</span>
+           </div><span class="text-sm font-semibold">10%</span>
+          </div>
+         </div>
+        </div>
+       </div><!-- Daily Hours Chart -->
+       <div class="rounded-2xl border overflow-hidden card-shadow">
+        <div class="p-6 border-b">
+         <h2 class="text-lg font-bold">Daily Hours</h2>
+        </div>
+        <div class="p-6">
+         <div class="flex items-end justify-between h-48 mb-4">
+          <div class="flex flex-col items-center gap-2 flex-1">
+           <div class="w-8 rounded-t-lg bar-chart-bar" style="height: 75%"></div><span class="text-xs opacity-60">Mon</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 flex-1">
+           <div class="w-8 rounded-t-lg bar-chart-bar" style="height: 90%"></div><span class="text-xs opacity-60">Tue</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 flex-1">
+           <div class="w-8 rounded-t-lg bar-chart-bar" style="height: 60%"></div><span class="text-xs opacity-60">Wed</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 flex-1">
+           <div class="w-8 rounded-t-lg bar-chart-bar" style="height: 85%"></div><span class="text-xs opacity-60">Thu</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 flex-1">
+           <div class="w-8 rounded-t-lg bar-chart-bar" style="height: 70%"></div><span class="text-xs opacity-60">Fri</span>
+          </div>
+         </div>
+         <div class="flex items-center justify-between pt-4 border-t">
+          <div>
+           <p class="text-2xl font-bold">38.5h</p>
+           <p class="text-xs opacity-60">This Week</p>
+          </div>
+          <div class="text-right">
+           <p class="text-sm font-semibold">7.7h</p>
+           <p class="text-xs opacity-60">Daily Avg</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Performance Analytics Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><!-- Weekly Trend -->
+       <div class="rounded-2xl border overflow-hidden card-shadow">
+        <div class="p-6 border-b flex items-center justify-between">
+         <h2 class="text-lg font-bold">Weekly Performance Trend</h2><select class="text-sm px-3 py-1 rounded-lg border font-medium"> <option>Last 4 Weeks</option> <option>Last 8 Weeks</option> <option>Last 12 Weeks</option> </select>
+        </div>
+        <div class="p-6">
+         <div class="relative h-48">
+          <svg viewbox="0 0 400 150" class="w-full h-full"><!-- Grid lines --> <line x1="0" y1="37.5" x2="400" y2="37.5" class="stroke-current opacity-10" stroke-dasharray="4" /> <line x1="0" y1="75" x2="400" y2="75" class="stroke-current opacity-10" stroke-dasharray="4" /> <line x1="0" y1="112.5" x2="400" y2="112.5" class="stroke-current opacity-10" stroke-dasharray="4" /> <!-- Area fill --> <path d="M0,120 L80,90 L160,100 L240,60 L320,75 L400,45 L400,150 L0,150 Z" class="area-chart-fill opacity-20" /> <!-- Line --> <path d="M0,120 L80,90 L160,100 L240,60 L320,75 L400,45" fill="none" class="area-chart-line" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /> <!-- Data points --> <circle cx="0" cy="120" r="5" class="area-chart-point" /> <circle cx="80" cy="90" r="5" class="area-chart-point" /> <circle cx="160" cy="100" r="5" class="area-chart-point" /> <circle cx="240" cy="60" r="5" class="area-chart-point" /> <circle cx="320" cy="75" r="5" class="area-chart-point" /> <circle cx="400" cy="45" r="5" class="area-chart-point" />
+          </svg>
+         </div>
+         <div class="flex justify-between mt-4 text-xs opacity-60"><span>Week 1</span> <span>Week 2</span> <span>Week 3</span> <span>Week 4</span>
+         </div>
+        </div>
+       </div><!-- Monthly Performance -->
+       <div class="rounded-2xl border overflow-hidden card-shadow">
+        <div class="p-6 border-b flex items-center justify-between">
+         <h2 class="text-lg font-bold">Monthly Performance</h2>
+         <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 text-xs">
+           <div class="w-3 h-3 rounded-full monthly-actual-indicator"></div><span class="opacity-60">Actual</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+           <div class="w-3 h-3 rounded-full monthly-avg-indicator"></div><span class="opacity-60">Average</span>
+          </div>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="relative h-48">
+          <svg viewbox="0 0 400 150" class="w-full h-full"><!-- Grid lines --> <line x1="0" y1="37.5" x2="400" y2="37.5" class="stroke-current opacity-10" stroke-dasharray="4" /> <line x1="0" y1="75" x2="400" y2="75" class="stroke-current opacity-10" stroke-dasharray="4" /> <line x1="0" y1="112.5" x2="400" y2="112.5" class="stroke-current opacity-10" stroke-dasharray="4" /> <!-- Average line --> <line x1="0" y1="75" x2="400" y2="75" class="monthly-avg-line" stroke-width="2" stroke-dasharray="8 4" /> <!-- Performance line --> <path d="M0,110 L33,95 L66,100 L100,85 L133,70 L166,80 L200,65 L233,55 L266,70 L300,50 L333,60 L366,45 L400,40" fill="none" class="monthly-actual-line" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /> <!-- Data points --> <circle cx="0" cy="110" r="4" class="monthly-actual-point" /> <circle cx="100" cy="85" r="4" class="monthly-actual-point" /> <circle cx="200" cy="65" r="4" class="monthly-actual-point" /> <circle cx="300" cy="50" r="4" class="monthly-actual-point" /> <circle cx="400" cy="40" r="4" class="monthly-actual-point" />
+          </svg>
+         </div>
+         <div class="flex justify-between mt-4 text-xs opacity-60"><span>Jan 1</span> <span>Jan 8</span> <span>Jan 15</span> <span>Jan 22</span> <span>Jan 31</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      company_name: 'Aroha-HR',
+      welcome_message: 'Welcome back, John!',
+      user_name: 'John Doe',
+      user_email: 'john@ArohaHR.com',
+      alert_message: 'New company policy requires your acknowledgment. Please review and accept by end of week.',
+      background_color: '#f8fafc',
+      surface_color: '#ffffff',
+      text_color: '#0f172a',
+      primary_color: '#3b82f6',
+      accent_color: '#10b981'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // Task data
+    const completedTasks = [
+      { id: 1, title: 'Review Q4 budget report', time: '2 hours ago', team: 'Finance' },
+      { id: 2, title: 'Update employee handbook', time: '3 hours ago', team: 'HR' },
+      { id: 3, title: 'Client meeting notes', time: '5 hours ago', team: 'Sales' },
+      { id: 4, title: 'System backup verification', time: '1 day ago', team: 'IT' },
+      { id: 5, title: 'Marketing campaign review', time: '1 day ago', team: 'Marketing' },
+      { id: 6, title: 'Code review for PR #234', time: '2 days ago', team: 'Engineering' },
+      { id: 7, title: 'Weekly team sync', time: '2 days ago', team: 'Product' },
+      { id: 8, title: 'Invoice processing', time: '3 days ago', team: 'Finance' },
+      { id: 9, title: 'Onboarding checklist', time: '3 days ago', team: 'HR' }
+    ];
+    
+    const ongoingTasks = [
+      { id: 10, title: 'Design system documentation', progress: 65, deadline: 'Due in 2 days', team: 'Design' },
+      { id: 11, title: 'API integration testing', progress: 40, deadline: 'Due in 3 days', team: 'Engineering' },
+      { id: 12, title: 'Q1 performance reviews', progress: 75, deadline: 'Due tomorrow', team: 'HR' },
+      { id: 13, title: 'Website redesign mockups', progress: 55, deadline: 'Due in 5 days', team: 'Design' },
+      { id: 14, title: 'Security audit preparation', progress: 30, deadline: 'Due in 1 week', team: 'IT' },
+      { id: 15, title: 'Customer feedback analysis', progress: 80, deadline: 'Due tomorrow', team: 'Product' },
+      { id: 16, title: 'Social media content plan', progress: 45, deadline: 'Due in 4 days', team: 'Marketing' },
+      { id: 17, title: 'Database optimization', progress: 20, deadline: 'Due in 1 week', team: 'Engineering' },
+      { id: 18, title: 'Budget forecast update', progress: 90, deadline: 'Due today', team: 'Finance' }
+    ];
+    
+    let currentTaskTab = 'completed';
+    let currentTaskPage = 0;
+    const tasksPerPage = 1;
+    
+    // Job data
+    const jobsData = [
+      {
+        id: 1,
+        title: 'Senior Full Stack Developer',
+        company: 'Acme Corp',
+        location: 'San Francisco, CA',
+        type: 'Full-time',
+        posted: '2 days ago',
+        postedDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        description: 'We are looking for an experienced Full Stack Developer to join our growing team. You will be responsible for developing and maintaining web applications, collaborating with cross-functional teams, and contributing to the overall technical direction of the company.',
+        requirements: [
+          '5+ years of experience in full-stack development',
+          'Strong proficiency in React, Node.js, and TypeScript',
+          'Experience with cloud platforms (AWS, Azure, or GCP)',
+          'Solid understanding of RESTful APIs and microservices architecture',
+          'Bachelor\'s degree in Computer Science or related field'
+        ],
+        responsibilities: [
+          'Design and develop scalable web applications',
+          'Collaborate with product managers and designers',
+          'Write clean, maintainable, and testable code',
+          'Participate in code reviews and mentor junior developers',
+          'Contribute to technical documentation and best practices'
+        ],
+        skills: ['React', 'Node.js', 'TypeScript', 'AWS', 'PostgreSQL', 'Docker', 'Git']
+      },
+      {
+        id: 2,
+        title: 'UX/UI Designer',
+        company: 'GlobalTech',
+        location: 'Remote',
+        type: 'Full-time',
+        posted: '3 days ago',
+        postedDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        description: 'Join our design team to create intuitive and beautiful user experiences. You will work closely with product managers and engineers to design and ship user-facing features that delight our customers.',
+        requirements: [
+          '3+ years of experience in UX/UI design',
+          'Proficiency in Figma, Sketch, or Adobe XD',
+          'Strong portfolio demonstrating design thinking and problem-solving',
+          'Understanding of responsive design and accessibility standards',
+          'Excellent communication and collaboration skills'
+        ],
+        responsibilities: [
+          'Create wireframes, prototypes, and high-fidelity designs',
+          'Conduct user research and usability testing',
+          'Collaborate with engineering team on implementation',
+          'Maintain and evolve design system',
+          'Present design concepts to stakeholders'
+        ],
+        skills: ['Figma', 'User Research', 'Prototyping', 'Design Systems', 'HTML/CSS', 'Accessibility']
+      },
+      {
+        id: 3,
+        title: 'Product Manager',
+        company: 'NextStep Inc',
+        location: 'New York, NY',
+        type: 'Full-time',
+        posted: '5 days ago',
+        postedDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+        description: 'We\'re seeking a strategic Product Manager to lead our core product initiatives. You\'ll define product vision, prioritize features, and work with engineering and design teams to deliver exceptional products.',
+        requirements: [
+          '4+ years of product management experience',
+          'Proven track record of shipping successful products',
+          'Strong analytical and problem-solving skills',
+          'Experience with agile development methodologies',
+          'Excellent stakeholder management abilities'
+        ],
+        responsibilities: [
+          'Define product strategy and roadmap',
+          'Gather and prioritize product requirements',
+          'Work with engineering and design teams to deliver features',
+          'Analyze product metrics and user feedback',
+          'Communicate product updates to stakeholders'
+        ],
+        skills: ['Product Strategy', 'Agile', 'Data Analysis', 'Stakeholder Management', 'User Stories', 'Roadmapping']
+      },
+      {
+        id: 4,
+        title: 'Data Scientist',
+        company: 'DataWorks',
+        location: 'Austin, TX',
+        type: 'Full-time',
+        posted: '1 week ago',
+        postedDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+        description: 'Join our data science team to build machine learning models and derive insights from large datasets. You\'ll work on challenging problems across various domains including recommendation systems, predictive analytics, and natural language processing.',
+        requirements: [
+          'Master\'s or PhD in Computer Science, Statistics, or related field',
+          '3+ years of experience in data science or machine learning',
+          'Strong programming skills in Python',
+          'Experience with ML frameworks (TensorFlow, PyTorch, scikit-learn)',
+          'Solid understanding of statistics and experimental design'
+        ],
+        responsibilities: [
+          'Develop and deploy machine learning models',
+          'Analyze large datasets to extract actionable insights',
+          'Collaborate with engineering teams on model integration',
+          'Conduct A/B tests and analyze results',
+          'Present findings to technical and non-technical audiences'
+        ],
+        skills: ['Python', 'Machine Learning', 'TensorFlow', 'SQL', 'Statistics', 'Data Visualization', 'A/B Testing']
+      },
+      {
+        id: 5,
+        title: 'DevOps Engineer',
+        company: 'CloudScale Systems',
+        location: 'Seattle, WA',
+        type: 'Full-time',
+        posted: '1 week ago',
+        postedDate: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
+        description: 'We need a skilled DevOps Engineer to help us build and maintain our cloud infrastructure. You\'ll be responsible for CI/CD pipelines, monitoring, and ensuring high availability of our services.',
+        requirements: [
+          '3+ years of DevOps or SRE experience',
+          'Strong knowledge of AWS or Azure',
+          'Experience with containerization (Docker, Kubernetes)',
+          'Proficiency in infrastructure as code (Terraform, CloudFormation)',
+          'Understanding of networking and security best practices'
+        ],
+        responsibilities: [
+          'Design and maintain CI/CD pipelines',
+          'Manage cloud infrastructure and services',
+          'Implement monitoring and alerting systems',
+          'Automate deployment and scaling processes',
+          'Troubleshoot production issues and optimize performance'
+        ],
+        skills: ['AWS', 'Kubernetes', 'Docker', 'Terraform', 'CI/CD', 'Linux', 'Monitoring']
+      },
+      {
+        id: 6,
+        title: 'Frontend Developer',
+        company: 'WebFlow Studios',
+        location: 'Remote',
+        type: 'Contract',
+        posted: '2 weeks ago',
+        postedDate: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
+        description: 'We\'re looking for a talented Frontend Developer to build responsive and performant web applications. You\'ll work with modern JavaScript frameworks and collaborate with designers to create pixel-perfect user interfaces.',
+        requirements: [
+          '3+ years of frontend development experience',
+          'Expert knowledge of JavaScript/TypeScript',
+          'Strong experience with React or Vue.js',
+          'Understanding of web performance optimization',
+          'Experience with CSS preprocessors and modern CSS'
+        ],
+        responsibilities: [
+          'Build responsive web applications',
+          'Implement designs with attention to detail',
+          'Optimize application performance',
+          'Write unit and integration tests',
+          'Collaborate with backend developers on API integration'
+        ],
+        skills: ['React', 'JavaScript', 'TypeScript', 'CSS', 'Webpack', 'Jest', 'Responsive Design']
+      },
+      {
+        id: 7,
+        title: 'Backend Engineer',
+        company: 'APIFirst Inc',
+        location: 'San Francisco, CA',
+        type: 'Full-time',
+        posted: '3 weeks ago',
+        postedDate: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000),
+        description: 'Join our backend team to build scalable APIs and microservices. You\'ll work on high-traffic systems and help architect solutions that can handle millions of requests per day.',
+        requirements: [
+          '4+ years of backend development experience',
+          'Strong knowledge of Node.js, Python, or Go',
+          'Experience with database design (SQL and NoSQL)',
+          'Understanding of distributed systems and microservices',
+          'Experience with message queues and event-driven architecture'
+        ],
+        responsibilities: [
+          'Design and implement RESTful APIs',
+          'Build and maintain microservices',
+          'Optimize database queries and performance',
+          'Implement caching strategies',
+          'Write comprehensive tests and documentation'
+        ],
+        skills: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Redis', 'RabbitMQ', 'Microservices']
+      },
+      {
+        id: 8,
+        title: 'Mobile App Developer',
+        company: 'MobileFirst Labs',
+        location: 'Austin, TX',
+        type: 'Full-time',
+        posted: '1 month ago',
+        postedDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+        description: 'We\'re seeking an experienced Mobile App Developer to build native iOS and Android applications. You\'ll work on consumer-facing apps with millions of users and focus on delivering smooth, intuitive experiences.',
+        requirements: [
+          '3+ years of mobile app development experience',
+          'Proficiency in Swift/Kotlin or React Native',
+          'Experience with mobile app architecture patterns',
+          'Understanding of mobile UI/UX best practices',
+          'Published apps in App Store and Google Play'
+        ],
+        responsibilities: [
+          'Develop and maintain mobile applications',
+          'Implement new features and improve existing ones',
+          'Optimize app performance and battery usage',
+          'Collaborate with designers on UI implementation',
+          'Debug and fix issues reported by users'
+        ],
+        skills: ['Swift', 'Kotlin', 'React Native', 'iOS', 'Android', 'Mobile UI', 'App Store']
+      }
+    ];
+    
+    let currentView = 'dashboard';
+    let filteredJobs = [...jobsData];
+    let selectedJobId = null;
+    let currentFilter = 'all';
+    let currentLocation = 'all';
+    let searchQuery = '';
+    
+    // Policy navigation
+    let currentPolicyIndex = 0;
+    const policies = [
+      "New company policy requires your acknowledgment. Please review and accept by end of week.",
+      "Updated remote work guidelines effective Feb 1st. All employees must complete the new training module.",
+      "Annual benefits enrollment opens next week. Review your options and submit choices by Jan 31st."
+    ];
+    
+    function renderTaskList() {
+      const tasks = currentTaskTab === 'completed' ? completedTasks : ongoingTasks;
+      const totalPages = Math.ceil(tasks.length / tasksPerPage);
+      const startIdx = currentTaskPage * tasksPerPage;
+      const endIdx = startIdx + tasksPerPage;
+      const pageTasks = tasks.slice(startIdx, endIdx);
+      
+      const container = document.getElementById('task-list-container');
+      container.innerHTML = '';
+      
+      pageTasks.forEach(task => {
+        const taskEl = document.createElement('div');
+        taskEl.className = 'task-item p-3 rounded-lg border transition-all';
+        
+        if (currentTaskTab === 'completed') {
+          taskEl.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-2 flex-1 min-w-0">
+                <svg class="w-4 h-4 shrink-0 mt-0.5 task-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+                <div class="flex-1 min-w-0">
+                  <p class="font-medium truncate" style="font-size: 13px;">${task.title}</p>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="task-team-badge px-2 py-0.5 rounded text-xs">${task.team}</span>
+                    <span class="text-xs opacity-60">${task.time}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          taskEl.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-2">
+                  <p class="font-medium truncate flex-1" style="font-size: 13px;">${task.title}</p>
+                  <span class="text-xs font-semibold ml-2">${task.progress}%</span>
+                </div>
+                <div class="h-1.5 rounded-full task-progress-bg mb-2">
+                  <div class="h-full rounded-full task-progress-fill transition-all" style="width: ${task.progress}%"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="task-team-badge px-2 py-0.5 rounded text-xs">${task.team}</span>
+                  <span class="text-xs opacity-60">${task.deadline}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        
+        container.appendChild(taskEl);
+      });
+      
+      // Update pagination
+      document.getElementById('task-indicator').textContent = `${currentTaskPage + 1}/${totalPages}`;
+      
+      // Update button states
+      document.getElementById('task-prev').style.opacity = currentTaskPage === 0 ? '0.3' : '1';
+      document.getElementById('task-prev').style.pointerEvents = currentTaskPage === 0 ? 'none' : 'auto';
+      
+      document.getElementById('task-next').style.opacity = currentTaskPage === totalPages - 1 ? '0.3' : '1';
+      document.getElementById('task-next').style.pointerEvents = currentTaskPage === totalPages - 1 ? 'none' : 'auto';
+      
+      applyTaskColors();
+    }
+    
+    function applyTaskColors() {
+      const primary = config.primary_color || defaultConfig.primary_color;
+      const accent = config.accent_color || defaultConfig.accent_color;
+      const text = config.text_color || defaultConfig.text_color;
+      
+      document.querySelectorAll('.task-item').forEach(item => {
+        item.style.borderColor = `${text}10`;
+        item.style.backgroundColor = `${text}02`;
+      });
+      
+      document.querySelectorAll('.task-check-icon').forEach(icon => {
+        icon.style.stroke = accent;
+      });
+      
+      document.querySelectorAll('.task-team-badge').forEach(badge => {
+        badge.style.backgroundColor = `${primary}15`;
+        badge.style.color = primary;
+      });
+      
+      document.querySelectorAll('.task-progress-bg').forEach(bg => {
+        bg.style.backgroundColor = `${text}10`;
+      });
+      
+      document.querySelectorAll('.task-progress-fill').forEach(fill => {
+        fill.style.backgroundColor = primary;
+      });
+      
+      document.querySelectorAll('.task-tab').forEach(tab => {
+        const isActive = tab.id === `task-tab-${currentTaskTab}`;
+        tab.style.backgroundColor = isActive ? primary : `${text}05`;
+        tab.style.color = isActive ? '#fff' : text;
+      });
+      
+      const taskNavBorder = document.querySelector('#task-list-container').previousElementSibling;
+      if (taskNavBorder) {
+        taskNavBorder.style.borderColor = `${text}10`;
+      }
+      
+      document.getElementById('task-prev').style.backgroundColor = `${text}05`;
+      document.getElementById('task-next').style.backgroundColor = `${text}05`;
+    }
+    
+    function updatePolicyBanner() {
+      document.getElementById('alert-message').textContent = policies[currentPolicyIndex];
+      document.getElementById('policy-indicator').textContent = `${currentPolicyIndex + 1}/${policies.length}`;
+      
+      document.getElementById('policy-prev').style.opacity = currentPolicyIndex === 0 ? '0.3' : '1';
+      document.getElementById('policy-prev').style.pointerEvents = currentPolicyIndex === 0 ? 'none' : 'auto';
+      
+      document.getElementById('policy-next').style.opacity = currentPolicyIndex === policies.length - 1 ? '0.3' : '1';
+      document.getElementById('policy-next').style.pointerEvents = currentPolicyIndex === policies.length - 1 ? 'none' : 'auto';
+    }
+    
+    document.getElementById('policy-prev').addEventListener('click', function() {
+      if (currentPolicyIndex > 0) {
+        currentPolicyIndex--;
+        updatePolicyBanner();
+      }
+    });
+    
+    document.getElementById('policy-next').addEventListener('click', function() {
+      if (currentPolicyIndex < policies.length - 1) {
+        currentPolicyIndex++;
+        updatePolicyBanner();
+      }
+    });
+    
+    document.getElementById('close-banner').addEventListener('click', function() {
+      document.getElementById('alert-banner').style.display = 'none';
+    });
+    
+    document.getElementById('review-policy-btn').addEventListener('click', function() {
+      const toast = document.createElement('div');
+      toast.className = 'fixed top-4 right-4 px-6 py-4 rounded-xl shadow-lg z-50';
+      toast.style.backgroundColor = config.primary_color || defaultConfig.primary_color;
+      toast.style.color = '#fff';
+      toast.textContent = `Opening policy ${currentPolicyIndex + 1} for review...`;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 2000);
+    });
+    
+    // Profile dropdown
+    document.getElementById('profile-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      const dropdown = document.getElementById('profile-dropdown');
+      dropdown.classList.toggle('hidden');
+    });
+    
+    document.addEventListener('click', function() {
+      document.getElementById('profile-dropdown').classList.add('hidden');
+    });
+    
+    // Sidebar collapse
+    let sidebarCollapsed = false;
+    document.getElementById('collapse-btn').addEventListener('click', function() {
+      const sidebar = document.getElementById('sidebar');
+      sidebarCollapsed = !sidebarCollapsed;
+      
+      if (sidebarCollapsed) {
+        sidebar.style.width = '80px';
+        sidebar.querySelectorAll('a span, #company-name, #collapse-btn span').forEach(el => {
+          if (el.tagName === 'SPAN') el.style.display = 'none';
+        });
+        document.querySelector('#collapse-btn svg').style.transform = 'rotate(180deg)';
+      } else {
+        sidebar.style.width = '16rem';
+        sidebar.querySelectorAll('a span, #company-name, #collapse-btn span').forEach(el => {
+          if (el.tagName === 'SPAN') el.style.display = '';
+        });
+        document.querySelector('#collapse-btn svg').style.transform = '';
+      }
+    });
+    
+    // Calendar navigation
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    let currentMonth = 0; // January
+    
+    document.getElementById('cal-prev').addEventListener('click', function() {
+      currentMonth = (currentMonth - 1 + 12) % 12;
+      document.getElementById('cal-month').textContent = `${months[currentMonth]} 2025`;
+    });
+    
+    document.getElementById('cal-next').addEventListener('click', function() {
+      currentMonth = (currentMonth + 1) % 12;
+      document.getElementById('cal-month').textContent = `${months[currentMonth]} 2025`;
+    });
+    
+    function applyColors() {
+      const bg = config.background_color;
+      const surface = config.surface_color;
+      const text = config.text_color;
+      const primary = config.primary_color;
+      const accent = config.accent_color;
+      
+      document.body.style.backgroundColor = bg;
+      document.body.style.color = text;
+      
+      document.getElementById('sidebar').style.backgroundColor = surface;
+      document.getElementById('sidebar').style.borderColor = `${text}15`;
+      
+      document.querySelectorAll('.sidebar-item[data-active="true"]').forEach(el => {
+        el.style.backgroundColor = 'rgb(253, 244, 236)';
+        el.style.color = '#3E3E3E';
+      });
+      
+      document.querySelector('#sidebar .w-10').style.backgroundColor = '#F1F1F1';
+      document.querySelector('#sidebar .w-10 svg').style.color = '#3E3E3E';
+      
+      document.querySelector('header').style.backgroundColor = surface;
+      document.querySelector('header').style.borderColor = `${text}15`;
+      
+      document.getElementById('profile-btn').style.backgroundColor = `${text}05`;
+      document.querySelector('#profile-btn .w-10').style.backgroundColor = primary;
+      document.querySelector('#profile-btn .w-10').style.color = '#fff';
+      
+      document.getElementById('profile-dropdown').style.backgroundColor = surface;
+      document.getElementById('profile-dropdown').style.borderColor = `${text}15`;
+      document.querySelectorAll('#profile-dropdown .border-t').forEach(el => el.style.borderColor = `${text}10`);
+      
+      document.getElementById('alert-banner').style.backgroundColor = '#FDF4EC';
+      document.getElementById('alert-banner').style.borderLeft = `4px solid #2B303A`;
+      document.querySelector('#alert-banner .w-8').style.backgroundColor = `${primary}20`;
+      document.querySelector('#alert-banner .w-8 svg').style.color = primary;
+      document.getElementById('review-policy-btn').style.backgroundColor = primary;
+      document.getElementById('review-policy-btn').style.color = '#fff';
+      document.getElementById('policy-prev').style.backgroundColor = `${text}05`;
+      document.getElementById('policy-next').style.backgroundColor = `${text}05`;
+      document.getElementById('close-banner').style.backgroundColor = `${text}05`;
+      document.getElementById('policy-indicator').style.color = text;
+      document.querySelector('#alert-banner .w-px').style.backgroundColor = text;
+      
+      document.querySelector('main').style.backgroundColor = bg;
+      
+      document.querySelectorAll('.stat-card').forEach((card, i) => {
+        card.style.backgroundColor = surface;
+        card.style.borderColor = `${text}10`;
+        const icon = card.querySelector('.w-12, .w-10');
+        const badge = card.querySelector('.px-2');
+        if (icon) {
+          icon.style.backgroundColor = '#F1F1F1';
+          const svg = icon.querySelector('svg');
+          if (svg) svg.style.color = '#3E3E3E';
+        }
+        if (badge) {
+          badge.style.backgroundColor = `${accent}15`;
+          badge.style.color = accent;
+        }
+      });
+      
+      // Task status bars
+      document.querySelectorAll('.task-bar-bg').forEach(el => el.style.backgroundColor = `${text}10`);
+      document.querySelectorAll('.task-completed-bar').forEach(el => el.style.backgroundColor = accent);
+      document.querySelectorAll('.task-progress-bar').forEach(el => el.style.backgroundColor = primary);
+      document.querySelectorAll('.task-pending-bar').forEach(el => el.style.backgroundColor = '#f59e0b');
+      document.querySelectorAll('.task-completed-dot').forEach(el => el.style.backgroundColor = accent);
+      document.querySelectorAll('.task-progress-dot').forEach(el => el.style.backgroundColor = primary);
+      document.querySelectorAll('.task-pending-dot').forEach(el => el.style.backgroundColor = '#f59e0b');
+      
+      const noticeBoard = document.querySelector('.lg\\:col-span-2');
+      if (noticeBoard) {
+        noticeBoard.style.backgroundColor = surface;
+        noticeBoard.style.borderColor = `${text}10`;
+        noticeBoard.querySelectorAll('.border-b').forEach(el => el.style.borderColor = `${text}10`);
+        noticeBoard.querySelectorAll('.border-l-4').forEach(el => {
+          el.style.backgroundColor = `${text}03`;
+          el.style.borderLeftColor = primary;
+        });
+        noticeBoard.querySelectorAll('button').forEach(el => el.style.backgroundColor = `${text}05`);
+        noticeBoard.querySelector('.px-3').style.backgroundColor = `${text}05`;
+        
+        const systemAlert = noticeBoard.querySelector('.rounded-xl.border:not(.border-l-4)');
+        if (systemAlert) {
+          systemAlert.style.borderColor = `${accent}50`;
+          systemAlert.style.backgroundColor = `${accent}08`;
+          systemAlert.querySelector('svg').style.color = accent;
+        }
+      }
+      
+      document.querySelectorAll('.grid.grid-cols-1.lg\\:grid-cols-3 > div').forEach(card => {
+        card.style.backgroundColor = surface;
+        card.style.borderColor = `${text}10`;
+        card.querySelectorAll('.border-b, .border-t, .pt-3').forEach(el => {
+          if (el.classList.contains('border-t') || el.classList.contains('border-b') || el.classList.contains('pt-3')) {
+            el.style.borderColor = `${text}10`;
+          }
+        });
+        card.querySelectorAll('button').forEach(el => el.style.backgroundColor = `${text}05`);
+        const badge = card.querySelector('.px-2');
+        if (badge) {
+          badge.style.backgroundColor = `${accent}15`;
+          badge.style.color = accent;
+        }
+        const avatars = card.querySelectorAll('.w-10');
+        avatars.forEach(avatar => {
+          avatar.style.backgroundColor = '#F1F1F1';
+          avatar.style.color = '#3E3E3E';
+        });
+      });
+      
+      // Today marker
+      const todayEl = document.getElementById('today');
+      if (todayEl) {
+        todayEl.style.backgroundColor = primary;
+        todayEl.style.color = '#fff';
+      }
+      
+      document.querySelectorAll('.chart-ring-bg').forEach(el => el.style.stroke = text);
+      document.querySelectorAll('.chart-completed').forEach(el => el.style.stroke = accent);
+      document.querySelectorAll('.chart-progress').forEach(el => el.style.stroke = primary);
+      document.querySelectorAll('.chart-pending').forEach(el => el.style.stroke = '#f59e0b');
+      document.querySelectorAll('.chart-completed-indicator').forEach(el => el.style.backgroundColor = accent);
+      document.querySelectorAll('.chart-progress-indicator').forEach(el => el.style.backgroundColor = primary);
+      document.querySelectorAll('.chart-pending-indicator').forEach(el => el.style.backgroundColor = '#f59e0b');
+      
+      document.querySelectorAll('.bar-chart-bar').forEach(el => el.style.backgroundColor = primary);
+      
+      document.querySelectorAll('.area-chart-fill').forEach(el => el.style.fill = primary);
+      document.querySelectorAll('.area-chart-line').forEach(el => el.style.stroke = primary);
+      document.querySelectorAll('.area-chart-point').forEach(el => el.style.fill = primary);
+      
+      document.querySelectorAll('.monthly-actual-indicator').forEach(el => el.style.backgroundColor = primary);
+      document.querySelectorAll('.monthly-avg-indicator').forEach(el => el.style.backgroundColor = `${text}40`);
+      document.querySelectorAll('.monthly-actual-line').forEach(el => el.style.stroke = primary);
+      document.querySelectorAll('.monthly-avg-line').forEach(el => el.style.stroke = `${text}40`);
+      document.querySelectorAll('.monthly-actual-point').forEach(el => el.style.fill = primary);
+      
+      document.querySelectorAll('.grid.grid-cols-1.lg\\:grid-cols-2 > div').forEach(card => {
+        card.style.backgroundColor = surface;
+        card.style.borderColor = `${text}10`;
+        card.querySelectorAll('.border-b').forEach(el => el.style.borderColor = `${text}10`);
+        card.querySelectorAll('select').forEach(el => {
+          el.style.backgroundColor = `${text}05`;
+          el.style.borderColor = `${text}15`;
+        });
+      });
+      
+      document.getElementById('collapse-btn').style.backgroundColor = `${text}05`;
+      
+      // HR Space colors
+      const hrJobListContainer = document.querySelector('#hr-space-view .w-2\\/5');
+      if (hrJobListContainer) {
+        hrJobListContainer.style.backgroundColor = surface;
+        hrJobListContainer.style.borderColor = `${text}10`;
+        hrJobListContainer.querySelectorAll('.border-b').forEach(el => el.style.borderColor = `${text}10`);
+      }
+      
+      const jobSearch = document.getElementById('job-search');
+      if (jobSearch) {
+        jobSearch.style.backgroundColor = surface;
+        jobSearch.style.borderColor = `${text}15`;
+        jobSearch.style.color = text;
+      }
+      
+      const locationFilter = document.getElementById('location-filter');
+      if (locationFilter) {
+        locationFilter.style.backgroundColor = surface;
+        locationFilter.style.borderColor = `${text}15`;
+        locationFilter.style.color = text;
+      }
+      
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        pill.style.backgroundColor = `${text}08`;
+        pill.style.color = text;
+        if (pill.classList.contains('filter-active')) {
+          pill.style.backgroundColor = primary;
+          pill.style.color = '#fff';
+        }
+      });
+      
+      const jobDetailContainer = document.querySelector('#hr-space-view .flex-1.rounded-2xl');
+      if (jobDetailContainer) {
+        jobDetailContainer.style.backgroundColor = surface;
+        jobDetailContainer.style.borderColor = `${text}10`;
+        
+        const detailContent = document.getElementById('job-detail-content');
+        if (detailContent) {
+          detailContent.querySelectorAll('.border-b').forEach(el => el.style.borderColor = `${text}10`);
+        }
+      }
+      
+      const applyBtn = document.getElementById('apply-btn');
+      if (applyBtn) {
+        applyBtn.style.backgroundColor = primary;
+        applyBtn.style.color = '#fff';
+      }
+    }
+    
+    function applyJobListColors() {
+      const text = config.text_color;
+      const primary = config.primary_color;
+      
+      document.querySelectorAll('.job-card').forEach(card => {
+        card.style.borderColor = `${text}10`;
+        
+        if (card.classList.contains('job-selected')) {
+          card.style.backgroundColor = `${primary}08`;
+          card.style.borderLeftWidth = '4px';
+          card.style.borderLeftColor = primary;
+        } else {
+          card.style.backgroundColor = 'transparent';
+          card.style.borderLeftWidth = '0';
+        }
+      });
+      
+      document.querySelectorAll('.skill-tag').forEach(tag => {
+        tag.style.backgroundColor = `${primary}15`;
+        tag.style.color = primary;
+      });
+    }
+    
+    function applyJobDetailColors() {
+      const primary = config.primary_color;
+      const text = config.text_color;
+      
+      document.querySelectorAll('.skill-tag-large').forEach(tag => {
+        tag.style.backgroundColor = `${primary}15`;
+        tag.style.color = primary;
+      });
+      
+      document.querySelectorAll('#job-requirements svg, #job-responsibilities svg').forEach(svg => {
+        svg.style.stroke = primary;
+      });
+    }
+    
+    function updateUI() {
+      document.getElementById('company-name').textContent = config.company_name;
+      document.getElementById('welcome-message').textContent = config.welcome_message;
+      document.getElementById('user-name').textContent = config.user_name;
+      document.getElementById('user-email').textContent = config.user_email;
+      document.getElementById('alert-message').textContent = config.alert_message;
+      
+      const initials = config.user_name.split(' ').map(n => n[0]).join('').toUpperCase();
+      document.querySelector('#profile-btn .w-10').textContent = initials;
+      
+      applyColors();
+    }
+    
+    // Job filtering functions
+    function filterJobs() {
+      let jobs = [...jobsData];
+      
+      // Filter by time
+      const now = new Date();
+      if (currentFilter === 'recent') {
+        jobs = jobs.filter(job => (now - job.postedDate) / (1000 * 60 * 60 * 24) <= 3);
+      } else if (currentFilter === 'week') {
+        jobs = jobs.filter(job => (now - job.postedDate) / (1000 * 60 * 60 * 24) <= 7);
+      } else if (currentFilter === 'month') {
+        jobs = jobs.filter(job => (now - job.postedDate) / (1000 * 60 * 60 * 24) <= 30);
+      }
+      
+      // Filter by location
+      if (currentLocation !== 'all') {
+        if (currentLocation === 'remote') {
+          jobs = jobs.filter(job => job.location.toLowerCase() === 'remote');
+        } else {
+          jobs = jobs.filter(job => job.location.toLowerCase().includes(currentLocation.replace('-', ' ')));
+        }
+      }
+      
+      // Filter by search query
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        jobs = jobs.filter(job => 
+          job.title.toLowerCase().includes(query) ||
+          job.company.toLowerCase().includes(query) ||
+          job.skills.some(skill => skill.toLowerCase().includes(query))
+        );
+      }
+      
+      filteredJobs = jobs;
+      renderJobList();
+    }
+    
+    function renderJobList() {
+      const jobListEl = document.getElementById('job-list');
+      jobListEl.innerHTML = '';
+      
+      if (filteredJobs.length === 0) {
+        jobListEl.innerHTML = `
+          <div class="p-8 text-center opacity-40">
+            <svg class="w-12 h-12 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <p class="text-sm font-medium">No jobs found</p>
+            <p class="text-xs mt-1">Try adjusting your filters</p>
+          </div>
+        `;
+        return;
+      }
+      
+      filteredJobs.forEach(job => {
+        const jobCard = document.createElement('div');
+        jobCard.className = 'job-card p-4 border-b cursor-pointer transition-all hover:opacity-80';
+        jobCard.dataset.jobId = job.id;
+        
+        if (selectedJobId === job.id) {
+          jobCard.classList.add('job-selected');
+        }
+        
+        jobCard.innerHTML = `
+          <h3 class="font-semibold mb-1">${job.title}</h3>
+          <p class="text-sm opacity-70 mb-2">${job.company}</p>
+          <div class="flex items-center gap-3 text-xs opacity-60 mb-2">
+            <div class="flex items-center gap-1">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              ${job.location}
+            </div>
+            <div class="flex items-center gap-1">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+              </svg>
+              ${job.posted}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1">
+            ${job.skills.slice(0, 3).map(skill => 
+              `<span class="skill-tag px-2 py-0.5 rounded text-xs">${skill}</span>`
+            ).join('')}
+            ${job.skills.length > 3 ? `<span class="skill-tag px-2 py-0.5 rounded text-xs">+${job.skills.length - 3}</span>` : ''}
+          </div>
+        `;
+        
+        jobCard.addEventListener('click', () => selectJob(job.id));
+        jobListEl.appendChild(jobCard);
+      });
+      
+      applyJobListColors();
+    }
+    
+    function selectJob(jobId) {
+      selectedJobId = jobId;
+      const job = jobsData.find(j => j.id === jobId);
+      
+      if (!job) return;
+      
+      document.querySelectorAll('.job-card').forEach(card => {
+        card.classList.remove('job-selected');
+      });
+      
+      const selectedCard = document.querySelector(`.job-card[data-job-id="${jobId}"]`);
+      if (selectedCard) {
+        selectedCard.classList.add('job-selected');
+      }
+      
+      document.getElementById('job-detail-empty').classList.add('hidden');
+      document.getElementById('job-detail-content').classList.remove('hidden');
+      
+      document.getElementById('job-title').textContent = job.title;
+      document.getElementById('job-company').textContent = job.company;
+      document.getElementById('job-location').textContent = job.location;
+      document.getElementById('job-type').textContent = job.type;
+      document.getElementById('job-posted').textContent = `Posted ${job.posted}`;
+      document.getElementById('job-description').textContent = job.description;
+      
+      const requirementsList = document.getElementById('job-requirements');
+      requirementsList.innerHTML = job.requirements.map(req => 
+        `<li class="flex items-start gap-2 opacity-70">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20,6 9,17 4,12"/>
+          </svg>
+          <span class="text-sm">${req}</span>
+        </li>`
+      ).join('');
+      
+      const responsibilitiesList = document.getElementById('job-responsibilities');
+      responsibilitiesList.innerHTML = job.responsibilities.map(resp => 
+        `<li class="flex items-start gap-2 opacity-70">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20,6 9,17 4,12"/>
+          </svg>
+          <span class="text-sm">${resp}</span>
+        </li>`
+      ).join('');
+      
+      const skillsContainer = document.getElementById('job-skills');
+      skillsContainer.innerHTML = job.skills.map(skill => 
+        `<span class="skill-tag-large px-3 py-2 rounded-lg text-sm font-medium">${skill}</span>`
+      ).join('');
+      
+      applyJobDetailColors();
+    }
+    
+    function switchView(view) {
+      currentView = view;
+      
+      if (view === 'hr-space') {
+        document.getElementById('dashboard-view').classList.add('hidden');
+        document.getElementById('hr-space-view').classList.remove('hidden');
+        document.getElementById('welcome-message').textContent = 'HR Space';
+        document.getElementById('page-subtitle').textContent = 'Browse and apply for open positions';
+        
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+          item.removeAttribute('data-active');
+          item.style.backgroundColor = '';
+          item.style.color = '';
+        });
+        
+        const hrLink = document.querySelector('.sidebar-item[href="#"][data-nav="hr-space"]');
+        if (hrLink) {
+          hrLink.setAttribute('data-active', 'true');
+          hrLink.style.backgroundColor = 'rgb(253, 244, 236)';
+          hrLink.style.color = '#3E3E3E';
+        }
+        
+        renderJobList();
+        if (filteredJobs.length > 0 && !selectedJobId) {
+          selectJob(filteredJobs[0].id);
+        }
+      } else {
+        document.getElementById('dashboard-view').classList.remove('hidden');
+        document.getElementById('hr-space-view').classList.add('hidden');
+        document.getElementById('welcome-message').textContent = config.welcome_message || defaultConfig.welcome_message;
+        document.getElementById('page-subtitle').textContent = "Here's what's happening today";
+        
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+          item.removeAttribute('data-active');
+          item.style.backgroundColor = '';
+          item.style.color = '';
+        });
+        
+        const dashLink = document.querySelector('.sidebar-item[data-nav="dashboard"]');
+        if (dashLink) {
+          dashLink.setAttribute('data-active', 'true');
+          dashLink.style.backgroundColor = 'rgb(253, 244, 236)';
+          dashLink.style.color = '#3E3E3E';
+        }
+      }
+    }
+    
+    // Set up navigation
+    document.querySelectorAll('.sidebar-item').forEach((item, index) => {
+      if (index === 0) {
+        item.setAttribute('data-nav', 'dashboard');
+      } else if (index === 1) {
+        item.setAttribute('data-nav', 'hr-space');
+      }
+      
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const nav = item.getAttribute('data-nav');
+        if (nav === 'hr-space') {
+          switchView('hr-space');
+        } else if (nav === 'dashboard') {
+          switchView('dashboard');
+        }
+      });
+    });
+    
+    // Filter pills
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.classList.remove('filter-active');
+        });
+        pill.classList.add('filter-active');
+        currentFilter = pill.dataset.filter;
+        filterJobs();
+      });
+    });
+    
+    // Set default filter active
+    document.querySelector('.filter-pill[data-filter="all"]').classList.add('filter-active');
+    
+    // Location filter
+    document.getElementById('location-filter').addEventListener('change', (e) => {
+      currentLocation = e.target.value;
+      filterJobs();
+    });
+    
+    // Search
+    document.getElementById('job-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      filterJobs();
+    });
+    
+    // Apply button
+    document.getElementById('apply-btn').addEventListener('click', () => {
+      const toast = document.createElement('div');
+      toast.className = 'fixed top-4 right-4 px-6 py-4 rounded-xl shadow-lg z-50';
+      toast.style.backgroundColor = config.primary_color || defaultConfig.primary_color;
+      toast.style.color = '#fff';
+      toast.textContent = 'Application submitted successfully!';
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    });
+    
+    // Task navigation
+    document.getElementById('task-tab-completed').addEventListener('click', function() {
+      currentTaskTab = 'completed';
+      currentTaskPage = 0;
+      renderTaskList();
+    });
+    
+    document.getElementById('task-tab-ongoing').addEventListener('click', function() {
+      currentTaskTab = 'ongoing';
+      currentTaskPage = 0;
+      renderTaskList();
+    });
+    
+    document.getElementById('task-prev').addEventListener('click', function() {
+      const tasks = currentTaskTab === 'completed' ? completedTasks : ongoingTasks;
+      const totalPages = Math.ceil(tasks.length / tasksPerPage);
+      if (currentTaskPage > 0) {
+        currentTaskPage--;
+        renderTaskList();
+      }
+    });
+    
+    document.getElementById('task-next').addEventListener('click', function() {
+      const tasks = currentTaskTab === 'completed' ? completedTasks : ongoingTasks;
+      const totalPages = Math.ceil(tasks.length / tasksPerPage);
+      if (currentTaskPage < totalPages - 1) {
+        currentTaskPage++;
+        renderTaskList();
+      }
+    });
+    
+    updatePolicyBanner();
+    renderTaskList();
+    updateUI();
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (v) => window.elementSdk.setConfig({ background_color: v })
+            },
+            {
+              get: () => cfg.surface_color || defaultConfig.surface_color,
+              set: (v) => window.elementSdk.setConfig({ surface_color: v })
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (v) => window.elementSdk.setConfig({ text_color: v })
+            },
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (v) => window.elementSdk.setConfig({ primary_color: v })
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (v) => window.elementSdk.setConfig({ accent_color: v })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['company_name', cfg.company_name || defaultConfig.company_name],
+          ['welcome_message', cfg.welcome_message || defaultConfig.welcome_message],
+          ['user_name', cfg.user_name || defaultConfig.user_name],
+          ['user_email', cfg.user_email || defaultConfig.user_email],
+          ['alert_message', cfg.alert_message || defaultConfig.alert_message]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c78a493b04f7f5e',t:'MTc3MDAyNDM0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
